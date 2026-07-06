@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>福建春季高考模拟选择器</title>
+  <style>
+    :root {
+      --bg: #f6f7f3;
+      --panel: #ffffff;
+      --ink: #1f2933;
+      --muted: #68737d;
+      --line: #dfe4df;
+      --brand: #1f7a6b;
+      --brand-dark: #14584d;
+      --gold: #a76516;
+      --blue: #2463a6;
+      --red: #b43d35;
+      --green: #2f7d48;
+      --shadow: 0 10px 28px rgba(31, 41, 51, .08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+
+    header {
+      background: linear-gradient(120deg, #16483f, #1f7a6b 58%, #b47824);
+      color: #fff;
+      padding: 28px clamp(16px, 4vw, 42px) 22px;
+    }
+
+    .topbar, main {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 820px;
+      color: rgba(255,255,255,.86);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .stat {
+      border: 1px solid rgba(255,255,255,.24);
+      background: rgba(255,255,255,.12);
+      padding: 12px 14px;
+      border-radius: 8px;
+      min-height: 72px;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: rgba(255,255,255,.78);
+      font-size: 13px;
+    }
+
+    main {
+      padding: 18px clamp(12px, 3vw, 34px) 40px;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .filters, .results-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .filters {
+      position: sticky;
+      top: 12px;
+      padding: 16px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 13px;
+    }
+
+    label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid #cfd7d2;
+      border-radius: 7px;
+      color: var(--ink);
+      background: #fff;
+      height: 40px;
+      padding: 0 11px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(31, 122, 107, .14);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip, .icon-btn, .text-btn {
+      border: 1px solid #cfd7d2;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      min-height: 34px;
+      padding: 0 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .chip.active, .text-btn.primary {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .text-btn {
+      border-radius: 7px;
+      height: 38px;
+      flex: 1;
+      font-weight: 700;
+    }
+
+    .results-panel {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfa;
+    }
+
+    .toolbar strong {
+      font-size: 18px;
+    }
+
+    .toolbar .right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toolbar select {
+      width: 160px;
+      height: 36px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+    }
+
+    .card h2 {
+      margin: 0 0 7px;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .school {
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      background: #eef2ee;
+      color: #44505a;
+      padding: 5px 9px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .fit {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 58px;
+      height: 30px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .fit.safe { background: var(--green); }
+    .fit.match { background: var(--blue); }
+    .fit.reference { background: var(--blue); }
+    .fit.reach { background: var(--gold); }
+    .fit.missing { background: #7a8490; }
+    .fit.risky { background: var(--red); }
+
+    .scorebox {
+      text-align: right;
+      display: grid;
+      gap: 7px;
+      justify-items: end;
+      min-width: 150px;
+    }
+
+    .low {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .low small {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .heart {
+      border: 1px solid #d7ded9;
+      background: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: #8a4b17;
+      font-size: 17px;
+    }
+
+    .heart.saved {
+      background: #fff3df;
+      border-color: #d99a3e;
+    }
+
+    .empty {
+      padding: 46px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .trend {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #4b5661;
+    }
+
+    .trend th, .trend td {
+      border-top: 1px solid #eef1ed;
+      padding: 7px 6px;
+      text-align: right;
+    }
+
+    .trend th:first-child, .trend td:first-child {
+      text-align: left;
+    }
+
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
+      .filters { position: static; }
+      .stats { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      .row, .card { grid-template-columns: 1fr; }
+      .scorebox { justify-items: start; text-align: left; min-width: 0; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .toolbar .right { flex-direction: column; align-items: stretch; }
+      .toolbar select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <h1>福建春季高考模拟选择器</h1>
+      <p class="subtitle">按分数、地区、学校性质和专业兴趣筛选近三年分数线，帮助孩子把"想学什么"和"够得上哪些选择"放在同一张桌面上比较。</p>
+      <div class="stats">
+        <div class="stat"><b id="statRecords">0</b><span>专业招生记录</span></div>
+        <div class="stat"><b id="statSchools">0</b><span>院校</span></div>
+        <div class="stat"><b id="statAreas">0</b><span>地区</span></div>
+        <div class="stat"><b id="statSaved">0</b><span>已收藏</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="filters">
+      <p class="section-title">筛选条件</p>
+      <div class="row">
+        <div class="field">
+          <label for="score">预估分数</label>
+          <input id="score" type="number" min="0" placeholder="如 520">
+        </div>
+        <div class="field">
+          <label for="year">参考年份</label>
+          <select id="year">
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>录取梯度</label>
+        <div class="chips" id="riskChips">
+          <button class="chip active" data-risk="all">全部</button>
+          <button class="chip" data-risk="safe">保</button>
+          <button class="chip" data-risk="match">稳</button>
+          <button class="chip" data-risk="reach">冲</button>
+          <button class="chip" data-risk="missing">缺数据</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>兴趣方向</label>
+        <div class="chips" id="interestChips"></div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="area">地区</label>
+          <select id="area"></select>
+        </div>
+        <div class="field">
+          <label for="nature">性质</label>
+          <select id="nature"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="tuition">最高学费</label>
+        <select id="tuition">
+          <option value="">不限</option>
+          <option value="6000">6000 元以内</option>
+          <option value="10000">10000 元以内</option>
+          <option value="15000">15000 元以内</option>
+          <option value="999999">可接受高学费</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="query">搜索学校或专业</label>
+        <input id="query" type="search" placeholder="如 护理、软件、厦门">
+      </div>
+
+      <div class="actions">
+        <button class="text-btn primary" id="apply">查看结果</button>
+        <button class="text-btn" id="reset">重置</button>
+      </div>
+    </aside>
+
+    <section class="results-panel">
+      <div class="toolbar">
+        <strong id="resultTitle">匹配结果</strong>
+        <div class="right">
+          <select id="savedMode">
+            <option value="all">全部结果</option>
+            <option value="saved">只看收藏</option>
+          </select>
+          <select id="sort">
+            <option value="fit">按匹配度</option>
+            <option value="lowDesc">最低分从高到低</option>
+            <option value="lowAsc">最低分从低到高</option>
+            <option value="tuition">学费从低到高</option>
+          </select>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+  </main>
+
+  <script src="./records.js"></script>
+  <script>
+    const DATA = window.SPRING_EXAM_DATA || [];
+    const $ = (id) => document.getElementById(id);
+    const savedKey = "fj-spring-exam-saved-v1";
+    let saved = new Set(JSON.parse(localStorage.getItem(savedKey) || "[]"));
+    let activeInterest = "全部";
+    let activeRisk = "all";
+
+    const interests = [
+      ["全部", []],
+      ["智能科技", ["软件", "计算机", "网络", "人工智能", "大数据", "物联网", "信息", "数字媒体", "动漫", "电子", "通信", "无人机"]],
+      ["财经商贸", ["会计", "财务", "金融", "电子商务", "商务", "物流", "市场营销", "国际", "贸易", "工商", "连锁"]],
+      ["医护健康", ["护理", "药", "医学", "康复", "健康", "口腔", "眼视光", "助产", "检验"]],
+      ["教育语言", ["教育", "学前", "小学", "英语", "应用日语", "中文", "早期教育"]],
+      ["建筑设计", ["建筑", "室内", "工程造价", "建设", "市政", "园林", "设计", "测绘"]],
+      ["交通制造", ["机电", "机械", "数控", "汽车", "机器人", "电气", "轨道", "船舶", "智能制造", "新能源"]],
+      ["文化艺术", ["艺术", "广告", "影视", "音乐", "表演", "服装", "视觉", "传媒", "新闻"]],
+      ["旅游服务", ["旅游", "酒店", "烹饪", "餐饮", "空中乘务", "会展", "休闲"]],
+      ["农林食品", ["食品", "园艺", "畜牧", "茶", "农业", "林业", "水产"]],
+      ["公共管理", ["法律", "社会", "公共", "人力", "行政", "安全", "家政"]]
+    ];
+
+    function keyOf(item) {
+      return `${item.school}|${item.major}|${item.area}|${item.nature}`;
+    }
+
+    function yearData(item) {
+      return item[`y${$("year").value}`] || {};
+    }
+
+    function classify(item) {
+      const low = yearData(item).low;
+      const score = Number($("score").value);
+      if (!low) return { code: "missing", label: "缺数据", delta: null };
+      if (!score) return { code: "reference", label: "参考", delta: null };
+      const delta = score - low;
+      if (delta >= 25) return { code: "safe", label: "保", delta };
+      if (delta >= 0) return { code: "match", label: "稳", delta };
+      if (delta >= -18) return { code: "reach", label: "冲", delta };
+      return { code: "risky", label: "较难", delta };
+    }
+
+    function interestOf(item) {
+      const text = `${item.major}${item.school}`;
+      for (const [name, words] of interests.slice(1)) {
+        if (words.some((word) => text.includes(word))) return name;
+      }
+      return "其他";
+    }
+
+    function fmt(value, suffix = "") {
+      if (value === null || value === undefined || value === "") return "—";
+      return `${value}${suffix}`;
+    }
+
+    function optionList(id, values, label) {
+      const el = $(id);
+      el.innerHTML = `<option value="">${label}</option>` + values.map((v) => `<option value="${v}">${v}</option>`).join("");
+    }
+
+    function buildControls() {
+      optionList("area", [...new Set(DATA.map((d) => d.area).filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-CN")), "全部地区");
+      optionList("nature", [...new Set(DATA.map((d) => d.nature).filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-CN")), "全部性质");
+
+      $("interestChips").innerHTML = interests.map(([name]) =>
+        `<button class="chip${name === activeInterest ? " active" : ""}" data-interest="${name}">${name}</button>`
+      ).join("");
+
+      $("interestChips").addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-interest]");
+        if (!btn) return;
+        activeInterest = btn.dataset.interest;
+        document.querySelectorAll("[data-interest]").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+
+      $("riskChips").addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-risk]");
+        if (!btn) return;
+        activeRisk = btn.dataset.risk;
+        document.querySelectorAll("[data-risk]").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+    }
+
+    function filtered() {
+      const q = $("query").value.trim().toLowerCase();
+      const area = $("area").value;
+      const nature = $("nature").value;
+      const tuition = Number($("tuition").value || 0);
+      const savedOnly = $("savedMode").value === "saved";
+
+      return DATA.map((item) => ({ item, fit: classify(item), interest: interestOf(item) }))
+        .filter(({ item, fit, interest }) => !savedOnly || saved.has(keyOf(item)))
+        .filter(({ item }) => !area || item.area === area)
+        .filter(({ item }) => !nature || item.nature === nature)
+        .filter(({ item }) => !tuition || !item.tuition || item.tuition <= tuition)
+        .filter(({ item }) => !q || `${item.school} ${item.major} ${item.area}`.toLowerCase().includes(q))
+        .filter(({ interest }) => activeInterest === "全部" || interest === activeInterest)
+        .filter(({ fit }) => activeRisk === "all" || fit.code === activeRisk);
+    }
+
+    function sortRows(rows) {
+      const mode = $("sort").value;
+      const rank = { reference: 0, safe: 0, match: 1, reach: 2, missing: 3, risky: 4 };
+      return rows.sort((a, b) => {
+        const alow = yearData(a.item).low || -1;
+        const blow = yearData(b.item).low || -1;
+        if (mode === "lowDesc") return blow - alow;
+        if (mode === "lowAsc") return (alow || 9999) - (blow || 9999);
+        if (mode === "tuition") return (a.item.tuition || 999999) - (b.item.tuition || 999999);
+        return (rank[a.fit.code] ?? 9) - (rank[b.fit.code] ?? 9) || blow - alow;
+      });
+    }
+
+    function trendRows(item) {
+      return [2025, 2024, 2023, 2022].map((year) => {
+        const d = item[`y${year}`] || {};
+        return `<tr><td>${year}</td><td>${fmt(d.plan)}</td><td>${fmt(d.low)}</td><td>${fmt(d.avg)}</td><td>${fmt(d.rank)}</td></tr>`;
+      }).join("");
+    }
+
+    function renderCard(row) {
+      const { item, fit, interest } = row;
+      const d = yearData(item);
+      const key = keyOf(item);
+      const isSaved = saved.has(key);
+      const delta = fit.delta === null ? "" : `<span class="pill">差值 ${fit.delta >= 0 ? "+" : ""}${fit.delta}</span>`;
+      return `
+        <article class="card">
+          <div>
+            <h2>${item.major}</h2>
+            <div class="school">
+              <span>${item.school}</span><span>${item.area}</span><span>${item.nature}</span><span>${interest}</span>
+            </div>
+            <div class="meta">
+              <span class="pill">学费 ${fmt(item.tuition, " 元/年")}</span>
+              <span class="pill">${$("year").value} 计划 ${fmt(d.plan)}</span>
+              <span class="pill">最高分 ${fmt(d.high)}</span>
+              ${delta}
+            </div>
+            <table class="trend">
+              <thead><tr><th>年份</th><th>计划</th><th>最低分</th><th>平均分</th><th>位次</th></tr></thead>
+              <tbody>${trendRows(item)}</tbody>
+            </table>
+          </div>
+          <div class="scorebox">
+            <button class="heart${isSaved ? " saved" : ""}" title="收藏" data-save="${key}">${isSaved ? "★" : "☆"}</button>
+            <span class="fit ${fit.code}">${fit.label}</span>
+            <div class="low">${fmt(d.low)} <small>最低分</small></div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const rows = sortRows(filtered()).slice(0, 120);
+      $("resultTitle").textContent = `匹配结果 ${filtered().length} 个`;
+      $("statSaved").textContent = saved.size;
+      $("cards").innerHTML = rows.length
+        ? rows.map(renderCard).join("")
+        : `<div class="empty">没有找到符合条件的专业，试试放宽地区、分数或兴趣方向。</div>`;
+    }
+
+    function init() {
+      $("statRecords").textContent = DATA.length;
+      $("statSchools").textContent = new Set(DATA.map((d) => d.school)).size;
+      $("statAreas").textContent = new Set(DATA.map((d) => d.area)).size;
+      buildControls();
+      ["score", "year", "area", "nature", "tuition", "query", "sort", "savedMode"].forEach((id) => {
+        $(id).addEventListener(id === "query" ? "input" : "change", render);
+      });
+      $("apply").addEventListener("click", render);
+      $("reset").addEventListener("click", () => {
+        ["score", "area", "nature", "tuition", "query"].forEach((id) => $(id).value = "");
+        $("year").value = "2025";
+        $("sort").value = "fit";
+        $("savedMode").value = "all";
+        activeInterest = "全部";
+        activeRisk = "all";
+        document.querySelectorAll("[data-interest]").forEach((b) => b.classList.toggle("active", b.dataset.interest === "全部"));
+        document.querySelectorAll("[data-risk]").forEach((b) => b.classList.toggle("active", b.dataset.risk === "all"));
+        render();
+      });
+      $("cards").addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-save]");
+        if (!btn) return;
+        if (saved.has(btn.dataset.save)) saved.delete(btn.dataset.save);
+        else saved.add(btn.dataset.save);
+        localStorage.setItem(savedKey, JSON.stringify([...saved]));
+        render();
+      });
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
